@@ -1,89 +1,78 @@
 .pointsFilter {
-    --glass-light: rgba(255, 255, 255, 0.43);
-    --glass-tint: rgba(228, 250, 239, 0.29);
+    --glass-blur: 10px;
 
     margin: 0 var(--page-gutter);
-    padding: 14px;
+    padding: 12px 12px 12px 14px;
     border-radius: var(--glass-radius);
 }
 
 .pointsFilterLabel {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 8px;
+    display: block;
+    margin-bottom: 5px;
     font-size: 14px;
     font-weight: 600;
 }
 
 .pointsFilterValue {
-    display: inline-block;
-    min-width: 36px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.86);
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(151, 220, 196, 0.43));
     color: var(--wells-accent-hover);
-    box-shadow: inset 0 -2px 3px rgba(52, 119, 100, 0.16);
-    text-align: center;
     font-variant-numeric: tabular-nums;
+}
+
+.pointsFilterControls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
 }
 
 .pointsFilterRow {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 34px;
-    margin-bottom: 10px;
+    gap: 8px;
+    min-width: 0;
 }
 
 .pointsFilterEdge {
+    color: var(--wells-muted);
     font-size: 12px;
     font-variant-numeric: tabular-nums;
-    color: var(--wells-muted);
 }
 
 .pointsFilterRange {
+    --filter-track: #C8E0D3;
+
     flex: 1;
     min-width: 0;
 }
 
 .pointsFilterRange::-webkit-slider-runnable-track {
-    border-radius: 999px;
-    background: rgba(119, 181, 161, 0.35);
-    box-shadow: inset 0 2px 4px rgba(23, 56, 47, 0.26), 0 1px 0 rgba(255, 255, 255, 0.87);
+    height: 5px;
+    background: var(--filter-track);
 }
 
 .pointsFilterRange::-moz-range-track {
-    border-radius: 999px;
-    background: rgba(119, 181, 161, 0.35);
-    box-shadow: inset 0 2px 4px rgba(23, 56, 47, 0.26), 0 1px 0 rgba(255, 255, 255, 0.87);
+    height: 5px;
+    background: var(--filter-track);
 }
 
 .pointsFilterRange::-webkit-slider-thumb {
-    width: 27px;
-    height: 20px;
+    width: 17px;
+    height: 17px;
     margin-top: -6px;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: 999px;
-    background: linear-gradient(160deg, #EFFDF7 5%, #8DCCB8 49%, var(--wells-accent));
-    box-shadow: 0 2px 5px rgba(13, 106, 88, 0.39);
+    border: 2px solid #fff;
+    background: var(--wells-accent);
+    box-shadow: 0 1px 4px rgba(23, 80, 62, 0.28);
 }
 
 .pointsFilterRange::-moz-range-thumb {
-    width: 27px;
-    height: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: 999px;
-    background: linear-gradient(160deg, #EFFDF7 5%, #8DCCB8 49%, var(--wells-accent));
-    box-shadow: 0 2px 5px rgba(13, 106, 88, 0.39);
-}
-
-.pointsFilterRange:focus::-webkit-slider-thumb {
-    box-shadow: 0 0 0 4px rgba(17, 122, 102, 0.25);
+    width: 17px;
+    height: 17px;
+    border: 2px solid #fff;
+    background: var(--wells-accent);
+    box-shadow: 0 1px 4px rgba(23, 80, 62, 0.28);
 }
 
 .pointsFilterButton {
-    width: 100%;
+    padding-inline: 15px;
+    font-size: 14px;
 }

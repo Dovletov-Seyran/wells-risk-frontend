@@ -17,23 +17,25 @@ export const PointsFilter: FC<Props> = ({ value, setValue, onSubmit, buttonTitle
       Вес критерия от <span className="pointsFilterValue">{formatPoints(value)}</span> баллов
     </Form.Label>
 
-    <div className="pointsFilterRow">
-      <span className="pointsFilterEdge">{MIN_WELLS_POINTS}</span>
-      <Form.Range
-        id="minPoints"
-        className="pointsFilterRange"
-        min={MIN_WELLS_POINTS}
-        max={MAX_WELLS_POINTS}
-        step={0.5}
-        value={value}
-        onChange={(event) => setValue(Number(event.target.value))}
-      />
-      <span className="pointsFilterEdge">+{MAX_WELLS_POINTS}</span>
-    </div>
+    <div className="pointsFilterControls">
+      <div className="pointsFilterRow">
+        <span className="pointsFilterEdge">{MIN_WELLS_POINTS}</span>
+        <Form.Range
+          id="minPoints"
+          className="pointsFilterRange"
+          min={MIN_WELLS_POINTS}
+          max={MAX_WELLS_POINTS}
+          step={0.5}
+          value={value}
+          onChange={(event) => setValue(Number(event.target.value))}
+        />
+        <span className="pointsFilterEdge">+{MAX_WELLS_POINTS}</span>
+      </div>
 
-    <Button className="pointsFilterButton" onClick={onSubmit}>
-      {buttonTitle}
-    </Button>
+      <Button className="pointsFilterButton" onClick={onSubmit}>
+        {buttonTitle}
+      </Button>
+    </div>
   </div>
 );
 

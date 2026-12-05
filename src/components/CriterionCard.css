@@ -1,12 +1,14 @@
 .criterionCard {
-    border: 1px solid rgba(255, 255, 255, 0.82);
-    border-radius: 25px;
-    background: linear-gradient(153deg, rgba(255, 255, 255, 0.8), rgba(214, 239, 226, 0.34));
-    box-shadow: 0 0 0 1px rgba(63, 135, 110, 0.15), 0 7px 16px rgba(23, 56, 47, 0.12);
+    overflow: hidden;
+    border: 1px solid #E4EBE6;
+    border-radius: 18px;
+    background: var(--wells-surface);
+    box-shadow: 0 3px 10px rgba(24, 61, 44, 0.055);
 }
 
 .criterionCard:hover {
-    box-shadow: 0 0 0 1px rgba(63, 135, 110, 0.2), 0 9px 21px rgba(23, 56, 47, 0.17);
+    border-color: #C9DED2;
+    box-shadow: 0 4px 12px rgba(24, 61, 44, 0.09);
 }
 
 .criterionCardOpen {
@@ -14,7 +16,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    padding: 4px;
+    padding: 0;
     border: 0;
     border-radius: inherit;
     background: transparent;
@@ -23,58 +25,65 @@
 }
 
 .criterionCard .criterionCardOpen:focus-visible {
-    outline-offset: 0;
+    outline-offset: -3px;
+}
+
+.criterionCardMedia {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    background: var(--wells-tint);
 }
 
 .criterionCardImage {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
+    height: 100%;
     object-fit: cover;
-    border-radius: 21px;
-    background: var(--wells-tint);
+    border-radius: 0;
 }
 
 .criterionCardBody {
-    --glass-light: rgba(255, 255, 255, 0.76);
-    --glass-tint: rgba(225, 248, 236, 0.58);
-    --glass-blur: 9px;
-    --glass-shadow: 0 3px 9px rgba(23, 76, 61, 0.14);
-
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     width: 100%;
-    margin-top: -31px;
-    padding: 9px 8px 8px;
-    border-radius: 19px;
+    padding: 10px 11px 11px;
 }
 
 .criterionCardPoints {
-    padding: 2px 8px;
+    --glass-light: rgba(255, 255, 255, 0.83);
+    --glass-tint: rgba(238, 250, 243, 0.60);
+    --glass-blur: 9px;
+    --glass-shadow: 0 1px 5px rgba(23, 76, 61, 0.13);
+
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    min-width: 32px;
+    padding: 2px 7px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.82);
-    background: linear-gradient(145deg, rgba(247, 255, 249, 0.92), rgba(143, 212, 186, 0.44));
-    color: var(--wells-accent-hover);
-    box-shadow: inset 0 -1px 2px rgba(52, 119, 100, 0.16);
+    color: #124838;
     font-size: 12px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+    text-align: center;
 }
 
 .criterionCardName {
-    margin: 7px 0 8px;
+    margin: 0 0 8px;
     color: var(--wells-text);
     font-size: 14px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.32;
     overflow-wrap: anywhere;
 }
 
 .criterionCardLikes {
     margin: auto 0 0;
     color: var(--wells-muted);
-    font-size: 13px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
 }

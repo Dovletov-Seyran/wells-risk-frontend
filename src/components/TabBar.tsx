@@ -42,7 +42,7 @@ export const TabBar = () => {
         onClick={() => navigate(firstId === undefined ? ROUTES.FEED : `${ROUTES.FEED}/${firstId}`)}
         disabled={loading}
       >
-        <span className="tabBarIcon" aria-hidden="true">▶</span>
+        <span className="tabBarIcon tabBarIconFeed" aria-hidden="true" />
         {ROUTE_LABELS.FEED}
       </button>
       <button
@@ -52,7 +52,7 @@ export const TabBar = () => {
         onClick={() => navigate(ROUTES.DRAFT)}
         disabled={loading || !token}
       >
-        <span className="tabBarIcon" aria-hidden="true">＋</span>
+        <span className="tabBarIcon tabBarIconDraft" aria-hidden="true" />
         {ROUTE_LABELS.DRAFT}
       </button>
       <button
@@ -62,7 +62,7 @@ export const TabBar = () => {
         onClick={() => navigate(ROUTES.TILES)}
         disabled={loading}
       >
-        <span className="tabBarIcon" aria-hidden="true">▦</span>
+        <span className="tabBarIcon tabBarIconTiles" aria-hidden="true" />
         {ROUTE_LABELS.TILES}
       </button>
       <button
@@ -72,7 +72,7 @@ export const TabBar = () => {
         onClick={handlePhysician}
         disabled={loading}
       >
-        <span className="tabBarIcon" aria-hidden="true">⇥</span>
+        <span className="tabBarIcon tabBarIconPhysician" aria-hidden="true" />
         {token ? "Выход" : ROUTE_LABELS.LOGIN}
       </button>
     </nav>

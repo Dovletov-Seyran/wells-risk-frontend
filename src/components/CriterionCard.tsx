@@ -21,14 +21,16 @@ export const CriterionCard = ({
 }: Props) => (
   <Card className="criterionCard">
     <button type="button" className="criterionCardOpen" onClick={onClick}>
-      <Card.Img
-        className="criterionCardImage"
-        variant="top"
-        src={criterionMediaURL(image_url) || defaultCriterionImage}
-        alt={criterion_name}
-      />
-      <Card.Body as="span" className="criterionCardBody glassSurface">
-        <span className="criterionCardPoints">{formatPoints(wells_points)}</span>
+      <span className="criterionCardMedia">
+        <Card.Img
+          className="criterionCardImage"
+          variant="top"
+          src={criterionMediaURL(image_url) || defaultCriterionImage}
+          alt={criterion_name}
+        />
+        <span className="criterionCardPoints glassSurface">{formatPoints(wells_points)}</span>
+      </span>
+      <Card.Body as="span" className="criterionCardBody">
         <Card.Title as="span" className="criterionCardName">{criterion_name}</Card.Title>
         <Card.Text as="span" className="criterionCardLikes">♥ {like_count}</Card.Text>
       </Card.Body>

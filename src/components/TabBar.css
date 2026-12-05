@@ -1,7 +1,8 @@
 .tabBar {
-    --glass-light: rgba(252, 255, 253, 0.62);
-    --glass-tint: rgba(222, 247, 235, 0.55);
-    --glass-blur: 9px;
+    --glass-light: rgba(255, 255, 255, 0.79);
+    --glass-tint: rgba(246, 252, 247, 0.56);
+    --glass-blur: 11px;
+    --glass-shadow: 0 5px 22px rgba(24, 63, 46, 0.15);
 
     position: fixed;
     inset-inline: 0;
@@ -10,7 +11,7 @@
     width: calc(min(100%, var(--app-width)) - 2 * var(--page-gutter));
     height: var(--tabbar-height);
     margin-inline: auto;
-    padding: 5px;
+    padding: 4px;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2px;
@@ -23,7 +24,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
     padding: 0 2px;
     border: none;
     border-radius: 18px;
@@ -37,25 +38,71 @@
 
 .tabBarItem:hover:not(:disabled),
 .tabBarItem[aria-current="page"] {
-    background: linear-gradient(145deg, rgba(252, 255, 252, 0.85), rgba(145, 213, 184, 0.48));
+    background: rgba(205, 232, 218, 0.64);
     color: var(--wells-accent-hover);
 }
 
 .tabBarItem[aria-current="page"] {
-    box-shadow:
-        inset 0 2px 2px rgba(255, 255, 255, 0.92),
-        inset 0 -2px 5px rgba(65, 125, 106, 0.25),
-        0 2px 5px rgba(42, 104, 83, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
     font-weight: 600;
 }
 
 .tabBarItem:disabled {
     color: var(--wells-muted);
-    opacity: 0.64;
+    opacity: 0.54;
     cursor: default;
 }
 
 .tabBarIcon {
-    font-size: 19px;
-    line-height: 1;
+    position: relative;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+}
+
+.tabBarIconFeed {
+    background: currentColor;
+    clip-path: polygon(23% 7%, 91% 50%, 23% 93%);
+}
+
+.tabBarIconDraft {
+    background:
+        linear-gradient(currentColor 0 0) center / 13px 1.5px no-repeat,
+        linear-gradient(currentColor 0 0) center / 1.5px 13px no-repeat;
+}
+
+.tabBarIconTiles {
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    background:
+        linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat,
+        linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat;
+}
+
+.tabBarIconPhysician {
+    background: linear-gradient(currentColor 0 0) left center / 10px 1.5px no-repeat;
+}
+
+.tabBarIconPhysician::before,
+.tabBarIconPhysician::after {
+    position: absolute;
+    content: "";
+}
+
+.tabBarIconPhysician::before {
+    inset: 1px 0 1px auto;
+    width: 6px;
+    border: 1.5px solid currentColor;
+    border-left: none;
+    border-radius: 0 2px 2px 0;
+}
+
+.tabBarIconPhysician::after {
+    top: 5px;
+    left: 4px;
+    width: 6px;
+    height: 6px;
+    transform: rotate(-45deg);
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
 }

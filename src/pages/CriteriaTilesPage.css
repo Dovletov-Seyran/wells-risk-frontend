@@ -1,5 +1,5 @@
 .tilesHeader {
-    padding: calc(26px + env(safe-area-inset-top)) var(--page-gutter) 16px;
+    padding: calc(25px + env(safe-area-inset-top)) var(--page-gutter) 15px;
 }
 
 .tilesTitle {
@@ -8,11 +8,11 @@
     font-size: 28px;
     font-weight: 600;
     line-height: 1.12;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
 }
 
 .tilesHeader .tilesTitle {
-    font-size: 34px;
+    font-size: 32px;
 }
 
 .tilesSubtitle {
@@ -26,7 +26,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    padding: 16px var(--page-gutter);
+    padding: 14px var(--page-gutter) 16px;
 }
 
 .tilesEmpty {
