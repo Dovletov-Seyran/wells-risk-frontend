@@ -7,7 +7,6 @@ import { CriterionCard } from "../components/CriterionCard";
 import { PointsFilter } from "../components/PointsFilter";
 import { defaultCriterionImage, formatPoints, MIN_WELLS_POINTS } from "../modules/criteria";
 import catalogReducer, { clearSearch, loadCatalog, searchCatalog, TOP_K } from "./catalogSlice";
-import { nativeMediaURL } from "./nativeApi";
 import "../MobileApp.css";
 import "../pages/CriteriaTilesPage.css";
 import "./NativeApp.css";
@@ -76,7 +75,6 @@ function CatalogPage({ minPoints, applyPoints }: { minPoints: number; applyPoint
           <CriterionCard
             key={criterion.criterion_id}
             {...criterion}
-            image_url={nativeMediaURL(criterion.image_url)}
             onClick={() => navigate(`/criteria/${criterion.criterion_id}`)}
           />
         ))}
@@ -95,8 +93,8 @@ function CriterionDetails() {
       {loading ? <p role="status">Загрузка критерия…</p> : criterion ? (
         <>
           <h1>{criterion.criterion_name}</h1>
-          <img src={nativeMediaURL(criterion.image_url) || defaultCriterionImage} alt={criterion.criterion_name} />
-          <p className="nativeDetailsPoints">{formatPoints(criterion.wells_points)} балла · {criterion.criterion_group}</p>
+          <img src={criterion.image_url || defaultCriterionImage} alt={criterion.criterion_name} />
+          <p className="nativeDetailsPoints">Вес: {formatPoints(criterion.wells_points)} · {criterion.criterion_group}</p>
           <p>{criterion.short_description}</p>
         </>
       ) : <p role="status">Критерий не найден</p>}
