@@ -76,59 +76,61 @@ function CriterionFeed({ criterion, nextId, canLike }: CriterionFeedProps) {
 
       <div className="feedShade" />
 
-      <aside className="feedSide">
-        <div className="feedParam">
-          <span className="feedParamValue">{formatPoints(criterion.wells_points)}</span>
-          <span className="feedLabel">баллов</span>
-        </div>
+      <div className="feedOverlay">
+        <aside className="feedSide glassSurface">
+          <div className="feedParam">
+            <span className="feedParamValue">{formatPoints(criterion.wells_points)}</span>
+            <span className="feedLabel">баллов</span>
+          </div>
 
-        <div className="feedParam">
-          <span className="feedIcon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M9 12h6M9 16h6M9 8h6M5 3h14v18H5z" strokeLinecap="round" />
+          <div className="feedParam">
+            <span className="feedIcon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M9 12h6M9 16h6M9 8h6M5 3h14v18H5z" strokeLinecap="round" />
+              </svg>
+            </span>
+            <span className="feedLabel">{criterion.criterion_group}</span>
+          </div>
+
+          <div className="feedParam">
+            {canLike ? (
+              <button
+                type="button"
+                className="feedIcon feedLike"
+                onClick={handleLike}
+                aria-label="Лайк"
+                aria-pressed={liked}
+              >
+                {heart}
+              </button>
+            ) : (
+              <span className="feedIcon">{heart}</span>
+            )}
+            <span className="feedLabel">{criterion.like_count}</span>
+          </div>
+
+          <button
+            type="button"
+            className="feedNext"
+            onClick={() => navigate(`${ROUTES.FEED}/${nextId}`)}
+            disabled={nextId === undefined}
+            title="Следующий критерий"
+            aria-label="Следующий критерий"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </span>
-          <span className="feedLabel">{criterion.criterion_group}</span>
+          </button>
+        </aside>
+
+        <div className="feedBottom glassSurface">
+          {likeError && <p role="alert">Не удалось обновить лайк.</p>}
+          <h1 className="feedName">{criterion.criterion_name}</h1>
+          {expanded && <p className="feedDescription">{criterion.short_description}</p>}
+          <button type="button" className="feedMore" onClick={() => setExpanded((state) => !state)}>
+            {expanded ? "Меньше" : "Больше"}
+          </button>
         </div>
-
-        <div className="feedParam">
-          {canLike ? (
-            <button
-              type="button"
-              className="feedIcon feedLike"
-              onClick={handleLike}
-              aria-label="Лайк"
-              aria-pressed={liked}
-            >
-              {heart}
-            </button>
-          ) : (
-            <span className="feedIcon">{heart}</span>
-          )}
-          <span className="feedLabel">{criterion.like_count}</span>
-        </div>
-
-        <button
-          type="button"
-          className="feedNext"
-          onClick={() => navigate(`${ROUTES.FEED}/${nextId}`)}
-          disabled={nextId === undefined}
-          title="Следующий критерий"
-          aria-label="Следующий критерий"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-      </aside>
-
-      <div className="feedBottom">
-        {likeError && <p role="alert">Не удалось обновить лайк.</p>}
-        <h1 className="feedName">{criterion.criterion_name}</h1>
-        {expanded && <p className="feedDescription">{criterion.short_description}</p>}
-        <button type="button" className="feedMore" onClick={() => setExpanded((state) => !state)}>
-          {expanded ? "Меньше" : "Больше"}
-        </button>
       </div>
     </div>
   );

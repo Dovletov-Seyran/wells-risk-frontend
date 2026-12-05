@@ -12,7 +12,7 @@ interface Props {
 
 // Фильтр плитки: критерии с весом не ниже выбранного
 export const PointsFilter: FC<Props> = ({ value, setValue, onSubmit, buttonTitle = "Найти" }) => (
-  <div className="pointsFilter">
+  <div className="pointsFilter glassSurface">
     <Form.Label className="pointsFilterLabel" htmlFor="minPoints">
       Вес критерия от <span className="pointsFilterValue">{formatPoints(value)}</span> баллов
     </Form.Label>

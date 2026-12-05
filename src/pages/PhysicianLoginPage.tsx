@@ -40,7 +40,7 @@ export const PhysicianLoginPage = () => {
   };
 
   return (
-    <section className="p-3">
+    <section className="criterionForm glassSurface">
       <h1 className="tilesTitle mb-3">Вход</h1>
       {error && <Alert variant="danger">{error}</Alert>}
       <Form onSubmit={handleSubmit}>

@@ -77,7 +77,7 @@ function CriterionDraft() {
   };
 
   return (
-    <section className="p-3">
+    <section className="criterionForm glassSurface">
       <h1 className="tilesTitle mb-3">Добавление критерия</h1>
       {error && <Alert variant="danger">{error}</Alert>}
       {loaded && (draft ? (

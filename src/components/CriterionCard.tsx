@@ -34,7 +34,7 @@ export const CriterionCard = ({
       </Card.Body>
     </button>
     {onDelete && (
-      <Button className="m-2 mt-0" variant="outline-danger" size="sm" onClick={onDelete}>
+      <Button className="m-2 mt-0" variant="outline-primary" size="sm" onClick={onDelete}>
         Удалить
       </Button>
     )}

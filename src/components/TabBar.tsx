@@ -17,8 +17,6 @@ export const TabBar = () => {
   const token = useAppSelector((state) => state.physician.token);
   const loading = useApiLoading();
 
-  const activeClass = (active: boolean) => `tabBarItem ${active ? "tabBarItemActive" : ""}`;
-
   const handlePhysician = async () => {
     if (!token) {
       navigate(ROUTES.LOGIN);
@@ -36,41 +34,45 @@ export const TabBar = () => {
   };
 
   return (
-    <nav className="tabBar">
+    <nav className="tabBar glassSurface" aria-label="Основная навигация">
       <button
         type="button"
-        className={activeClass(location.pathname.startsWith(ROUTES.FEED))}
+        className="tabBarItem"
+        aria-current={location.pathname.startsWith(ROUTES.FEED) ? "page" : undefined}
         onClick={() => navigate(firstId === undefined ? ROUTES.FEED : `${ROUTES.FEED}/${firstId}`)}
         disabled={loading}
       >
-        <span className="tabBarIcon">▶</span>
+        <span className="tabBarIcon" aria-hidden="true">▶</span>
         {ROUTE_LABELS.FEED}
       </button>
       <button
         type="button"
-        className={activeClass(location.pathname === ROUTES.DRAFT)}
+        className="tabBarItem"
+        aria-current={location.pathname === ROUTES.DRAFT ? "page" : undefined}
         onClick={() => navigate(ROUTES.DRAFT)}
         disabled={loading || !token}
       >
-        <span className="tabBarIcon">＋</span>
+        <span className="tabBarIcon" aria-hidden="true">＋</span>
         {ROUTE_LABELS.DRAFT}
       </button>
       <button
         type="button"
-        className={activeClass(location.pathname === ROUTES.TILES)}
+        className="tabBarItem"
+        aria-current={location.pathname === ROUTES.TILES ? "page" : undefined}
         onClick={() => navigate(ROUTES.TILES)}
         disabled={loading}
       >
-        <span className="tabBarIcon">▦</span>
+        <span className="tabBarIcon" aria-hidden="true">▦</span>
         {ROUTE_LABELS.TILES}
       </button>
       <button
         type="button"
-        className={activeClass(location.pathname === ROUTES.LOGIN)}
+        className="tabBarItem"
+        aria-current={location.pathname === ROUTES.LOGIN ? "page" : undefined}
         onClick={handlePhysician}
         disabled={loading}
       >
-        <span className="tabBarIcon">⇥</span>
+        <span className="tabBarIcon" aria-hidden="true">⇥</span>
         {token ? "Выход" : ROUTE_LABELS.LOGIN}
       </button>
     </nav>

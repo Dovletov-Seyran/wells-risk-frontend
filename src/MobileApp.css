@@ -1,43 +1,87 @@
 :root {
-    /* Цвета с mdcalc.com/calc/362/wells-criteria-dvt, как в лабораторной 1 */
     --wells-accent: #117A66;
     --wells-accent-hover: #0D6A58;
     --wells-surface: #FFFFFF;
-    --wells-background: #F1F4F3;
-    --wells-text: #181D27;
-    --wells-muted: #5F6F6B;
+    --wells-text: #171C1A;
+    --wells-muted: #4C5E57;
+    --wells-line: #CCDAD4;
+    --wells-tint: #E3F2ED;
 
-    --criterion-card-radius: 8px;
-    --tabbar-height: 64px;
+    --app-width: 390px;
+    --page-gutter: 16px;
+    --glass-radius: 26px;
+    --glass-shadow: 0 10px 26px rgba(23, 56, 47, 0.13);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --tabbar-height: 66px;
+    --tabbar-gap: 12px;
+    --tabbar-space: calc(var(--tabbar-height) + var(--tabbar-gap) + env(safe-area-inset-bottom));
 }
 
 body {
     margin: 0;
-    background: #dfe5e3;
+    background: #EDF3F0;
     color: var(--wells-text);
     font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
 }
 
-/* Узкая колонка под экран телефона по центру окна */
 .appShell {
-    max-width: 390px;
+    max-width: var(--app-width);
     margin: 0 auto;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: var(--wells-background);
-    box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
+    background:
+        radial-gradient(ellipse at 10% 4rem, rgba(207, 235, 225, 0.68), transparent 17rem),
+        radial-gradient(ellipse at 98% 26rem, rgba(224, 238, 232, 0.58), transparent 16rem),
+        var(--wells-surface);
+    box-shadow: 0 0 40px rgba(23, 56, 47, 0.09);
 }
 
-/* Нижний отступ, чтобы таб-панель не перекрывала прокрутку */
 .appContent {
     flex: 1;
-    overflow-y: auto;
-    padding-bottom: var(--tabbar-height);
+    padding-bottom: calc(var(--tabbar-space) + 12px);
 }
 
-/* Кнопки React-Bootstrap в цветах приложения */
-.btn-primary {
+.appContent:has(.feedPage) {
+    padding-bottom: 0;
+}
+
+.glassSurface {
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glassSurface {
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.91), rgba(255, 255, 255, 0.68));
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        backdrop-filter: blur(20px) saturate(140%);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glassSurface {
+        border-color: var(--wells-line);
+        background: var(--wells-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+.appShell :is(button, input, textarea):focus-visible {
+    outline: 2px solid var(--wells-accent-hover);
+    outline-offset: 2px;
+}
+
+.appShell .btn {
+    border-radius: 999px;
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.appShell .btn-primary {
     --bs-btn-bg: var(--wells-accent);
     --bs-btn-border-color: var(--wells-accent);
     --bs-btn-hover-bg: var(--wells-accent-hover);
@@ -46,18 +90,65 @@ body {
     --bs-btn-active-border-color: var(--wells-accent-hover);
     --bs-btn-disabled-bg: var(--wells-accent);
     --bs-btn-disabled-border-color: var(--wells-accent);
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.23), 0 3px 9px rgba(17, 122, 102, 0.23);
+}
+
+.appShell .btn-outline-primary {
+    --bs-btn-color: var(--wells-accent-hover);
+    --bs-btn-border-color: var(--wells-line);
+    --bs-btn-hover-bg: var(--wells-accent-hover);
+    --bs-btn-hover-border-color: var(--wells-accent-hover);
+    --bs-btn-active-bg: var(--wells-accent-hover);
+    --bs-btn-active-border-color: var(--wells-accent-hover);
+    --bs-btn-disabled-color: var(--wells-accent-hover);
+    --bs-btn-disabled-border-color: var(--wells-line);
+}
+
+.criterionForm {
+    margin: calc(28px + env(safe-area-inset-top)) var(--page-gutter) 16px;
+    padding: 22px 20px;
+    border-radius: var(--glass-radius);
+}
+
+.criterionForm .form-label {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.criterionForm .form-control {
+    min-height: 46px;
+    padding: 9px 12px;
+    border-color: var(--wells-line);
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: var(--wells-text);
+}
+
+.criterionForm .form-control:focus {
+    border-color: var(--wells-accent);
+    box-shadow: none;
+}
+
+.criterionForm .form-control::file-selector-button {
+    margin: -9px 10px -9px -12px;
+    padding: 9px 10px;
+    background-color: var(--wells-tint);
+    color: var(--wells-accent-hover);
+}
+
+.criterionForm .btn[type="submit"] {
+    width: 100%;
 }
 
 .apiLoading {
     position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 50%;
+    inset: 0;
     z-index: 110;
-    width: min(100%, 390px);
-    transform: translateX(-50%);
+    width: min(100%, var(--app-width));
+    margin-inline: auto;
     display: grid;
     place-items: center;
-    background: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.58);
     color: var(--wells-accent);
 }
