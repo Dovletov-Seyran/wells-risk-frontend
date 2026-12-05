@@ -1,9 +1,11 @@
 import { WellsCriterion } from "./criteria";
 
+const assetURL = (url: string) => url ? import.meta.env.BASE_URL + url.slice(1) : "";
+
 // Опубликованные критерии для гостя: is_liked и is_mine равны 0.
 // Изображения и видео лежат в самом проекте (public/criteria),
 // у критерия 15 они не заданы — для него показываются файлы по умолчанию
-export const CRITERIA_MOCK: WellsCriterion[] = [
+const criteria: WellsCriterion[] = [
   {
     criterion_id: 1,
     criterion_name: "Активное онкологическое заболевание",
@@ -231,3 +233,9 @@ export const CRITERIA_MOCK: WellsCriterion[] = [
     formed_at: "2026-08-17T10:00:00Z",
   },
 ];
+
+export const CRITERIA_MOCK = criteria.map((criterion) => ({
+  ...criterion,
+  image_url: assetURL(criterion.image_url),
+  video_url: assetURL(criterion.video_url),
+}));

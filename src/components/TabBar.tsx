@@ -69,7 +69,7 @@ export const TabBar = () => {
         className="tabBarItem"
         aria-current={location.pathname === ROUTES.LOGIN ? "page" : undefined}
         onClick={handlePhysician}
-        disabled={loading}
+        disabled={loading || import.meta.env.MODE === "pages"}
       >
         <span className="tabBarIcon tabBarIconPhysician" aria-hidden="true" />
         {token ? "Выход" : ROUTE_LABELS.LOGIN}

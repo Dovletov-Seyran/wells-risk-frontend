@@ -6,6 +6,12 @@
 Бэкенд: [wells-risk-backend](https://github.com/Dovletov-Seyran/wells-risk-backend).
 Эта версия использует бэкенд из ветки `criteria-index-pagination`.
 
+## GitHub Pages
+
+Адрес после развёртывания — [Шкала Уэллса](https://dovletov-seyran.github.io/wells-risk-frontend/). Гостю доступны плитка, фильтрация, пагинация и лента демонстрационных критериев. После первой загрузки PWA сохраняет приложение и медиа для автономного просмотра.
+
+Для локальной сборки выполните `npm ci` и `npm run build:pages`. Рабочий процесс GitHub Actions собирает и публикует эту ветку. В настройках Pages источником публикации должен быть выбран GitHub Actions.
+
 ## Запуск
 
 ```bash

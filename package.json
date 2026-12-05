@@ -9,6 +9,7 @@
     "dev": "vite",
     "prebuild": "npm run generate-api",
     "build": "tsc -b && vite build",
+    "build:pages": "npm run build -- --mode pages && node scripts/prepare-pages.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

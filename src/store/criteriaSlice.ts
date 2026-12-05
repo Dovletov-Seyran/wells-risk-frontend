@@ -82,6 +82,14 @@ export const loadCriteria = criterionThunk(
     const minPoints = criteria.appliedMinPoints;
     const headers = physicianHeaders(physician.token);
     const maxPage = (total: number) => Math.max(1, Math.ceil(total / CRITERIA_PER_PAGE));
+    const mockPage = () => {
+      const matches = CRITERIA_MOCK.filter((criterion) => criterion.wells_points >= minPoints);
+      const page = Math.min(criteria.currentPage, maxPage(matches.length));
+      const offset = (page - 1) * CRITERIA_PER_PAGE;
+      return { data: matches.slice(offset, offset + CRITERIA_PER_PAGE), total: matches.length, page };
+    };
+    if (import.meta.env.MODE === "pages") return mockPage();
+
     const fetchPage = async (page: number) => {
       const response = await criteriaApi.listCriteria(
         { min_points: minPoints, page, limit: CRITERIA_PER_PAGE },
@@ -96,10 +104,7 @@ export const loadCriteria = criterionThunk(
       return result.page > lastPage ? await fetchPage(lastPage) : result;
     } catch (error) {
       if (physician.token || !isBackendUnavailable(error)) throw error;
-      const matches = CRITERIA_MOCK.filter((criterion) => criterion.wells_points >= minPoints);
-      const page = Math.min(criteria.currentPage, maxPage(matches.length));
-      const offset = (page - 1) * CRITERIA_PER_PAGE;
-      return { data: matches.slice(offset, offset + CRITERIA_PER_PAGE), total: matches.length, page };
+      return mockPage();
     }
   },
 );
@@ -110,6 +115,16 @@ export const loadCriterionFeed = criterionThunk(
     const { criteria, physician } = getState();
     const headers = physicianHeaders(physician.token);
     const criterionId = query?.criterionId;
+    const mockFeed = (): CriterionFeedResult => {
+      const matches = CRITERIA_MOCK.filter((criterion) => criterion.wells_points >= criteria.appliedMinPoints);
+      if (query?.next) {
+        const index = matches.findIndex((criterion) => criterion.criterion_id === criterionId);
+        return { criterion: (matches[index + 1] ?? matches[0]) ?? null };
+      }
+      if (criterionId === undefined) return { criterion: matches[0] ?? null };
+      return { criterion: CRITERIA_MOCK.find((criterion) => criterion.criterion_id === criterionId) ?? null };
+    };
+    if (import.meta.env.MODE === "pages") return mockFeed();
 
     try {
       const response = await criteriaApi.getCriterionFeed({
@@ -122,13 +137,7 @@ export const loadCriterionFeed = criterionThunk(
       return { criterion, feedSessionId: criterion.feed_session_id, feedBatch: criterion.feed_batch };
     } catch (error) {
       if (!physician.token && isBackendUnavailable(error)) {
-        const matches = CRITERIA_MOCK.filter((criterion) => criterion.wells_points >= criteria.appliedMinPoints);
-        if (query?.next) {
-          const index = matches.findIndex((criterion) => criterion.criterion_id === criterionId);
-          return { criterion: (matches[index + 1] ?? matches[0]) ?? null };
-        }
-        if (criterionId === undefined) return { criterion: matches[0] ?? null };
-        return { criterion: CRITERIA_MOCK.find((criterion) => criterion.criterion_id === criterionId) ?? null };
+        return mockFeed();
       }
       if (axios.isAxiosError(error) && error.response?.status === 404) return { criterion: null };
       throw error;
