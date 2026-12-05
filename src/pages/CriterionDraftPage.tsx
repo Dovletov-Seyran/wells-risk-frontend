@@ -57,17 +57,27 @@ function CriterionDraft() {
     setError(undefined);
     const form = new FormData(event.currentTarget);
     const description = String(form.get("short_description")).trim();
+    const descriptionEN = String(form.get("description_en")).trim();
     const group = String(form.get("criterion_group")).trim();
     const points = Number(form.get("wells_points"));
     if (!description || !group) {
       setError("Укажите описание и группу критерия.");
       return;
     }
+    if (!/^[A-Za-z0-9 ,.;:()'!?/-]{50,100}$/.test(descriptionEN) || !/[A-Za-z]/.test(descriptionEN)) {
+      setError("Укажите описание на английском языке длиной от 50 до 100 символов.");
+      return;
+    }
 
     try {
       await dispatch(publishCriterion({
         id: draft.criterion_id,
-        details: { short_description: description, criterion_group: group, wells_points: points },
+        details: {
+          short_description: description,
+          description_en: descriptionEN,
+          criterion_group: group,
+          wells_points: points,
+        },
       })).unwrap();
       void dispatch(loadCriteria());
       navigate(ROUTES.TILES);
@@ -90,6 +100,11 @@ function CriterionDraft() {
           <Form.Group className="mb-3" controlId="criterionGroup">
             <Form.Label>Группа</Form.Label>
             <Form.Control name="criterion_group" defaultValue={draft.criterion_group} maxLength={50} required />
+          </Form.Group>
+          <Form.Group className="mb-3" controlId="criterionDescriptionEN">
+            <Form.Label>Описание на английском</Form.Label>
+            <Form.Control as="textarea" name="description_en" defaultValue={draft.description_en} minLength={50} maxLength={100} required />
+            <Form.Text>От 50 до 100 символов</Form.Text>
           </Form.Group>
           <Form.Group className="mb-3" controlId="criterionPoints">
             <Form.Label>Вес в баллах</Form.Label>

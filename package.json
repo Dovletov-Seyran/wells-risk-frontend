@@ -10,9 +10,12 @@
     "prebuild": "npm run generate-api",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "tauri": "npx --yes @tauri-apps/cli@2",
+    "seed:catalog": "node scripts/seed-catalog.mjs"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "@reduxjs/toolkit": "^2.16.0",
     "axios": "^1.20.0",
     "bootstrap": "^5.3.8",

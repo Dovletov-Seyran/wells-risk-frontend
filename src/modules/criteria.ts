@@ -3,6 +3,7 @@ export interface WellsCriterion {
   criterion_id: number;
   criterion_name: string;
   short_description: string;
+  description_en?: string;
   criterion_group: string;
   wells_points: number;
   image_url: string;

@@ -161,6 +161,7 @@ export const createCriterionDraft = criterionThunk(
 
 interface CriterionPublication {
   short_description: string;
+  description_en: string;
   criterion_group: string;
   wells_points: number;
 }
