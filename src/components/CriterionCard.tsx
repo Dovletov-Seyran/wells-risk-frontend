@@ -30,7 +30,7 @@ export const CriterionCard = ({
         />
         <span className="criterionCardPoints glassSurface">{formatPoints(wells_points)}</span>
       </span>
-      <Card.Body as="span" className="criterionCardBody">
+      <Card.Body as="span" className="criterionCardBody glassSurface">
         <Card.Title as="span" className="criterionCardName">{criterion_name}</Card.Title>
         <Card.Text as="span" className="criterionCardLikes">♥ {like_count}</Card.Text>
       </Card.Body>
