@@ -27,7 +27,7 @@ export const CriterionCard = ({
         src={criterionMediaURL(image_url) || defaultCriterionImage}
         alt={criterion_name}
       />
-      <Card.Body as="span" className="criterionCardBody">
+      <Card.Body as="span" className="criterionCardBody glassSurface">
         <span className="criterionCardPoints">{formatPoints(wells_points)}</span>
         <Card.Title as="span" className="criterionCardName">{criterion_name}</Card.Title>
         <Card.Text as="span" className="criterionCardLikes">♥ {like_count}</Card.Text>

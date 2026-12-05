@@ -31,6 +31,13 @@
     gap: 10px;
 }
 
+.feedSide,
+.feedBottom {
+    --glass-light: rgba(255, 255, 255, 0.72);
+    --glass-tint: rgba(235, 252, 244, 0.57);
+    --glass-blur: 10px;
+}
+
 .feedSide {
     grid-area: controls;
     display: grid;
