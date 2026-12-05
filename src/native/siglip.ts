@@ -13,6 +13,8 @@ const TEXT_BATCH_SIZE = 16;
 env.allowLocalModels = false;
 // Один поток совместим с WebView без cross-origin isolation.
 env.backends.onnx.wasm!.numThreads = 1;
+// Vite включает WASM для ONNX Runtime в пакет приложения.
+env.backends.onnx.wasm!.wasmPaths = undefined;
 
 let textEncoder: ReturnType<typeof loadTextEncoder> | undefined;
 let imageEncoder: ReturnType<typeof loadImageEncoder> | undefined;
