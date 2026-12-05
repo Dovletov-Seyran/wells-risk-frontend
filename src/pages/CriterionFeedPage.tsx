@@ -1,5 +1,5 @@
 import "./CriterionFeedPage.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   criterionMediaURL,
@@ -15,36 +15,53 @@ import { useAppDispatch, useAppSelector } from "../store/store";
 export const CriterionFeedPage = () => {
   const { id } = useParams();
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const nextCriterionId = useRef<number | undefined>(undefined);
   const token = useAppSelector((state) => state.physician.token);
-  const { criterion, criteria, feedError, feedRequestId } = useAppSelector((state) => state.criteria);
+  const { criterion, feedError, feedRequestId } = useAppSelector((state) => state.criteria);
   const criterionId = id === undefined ? undefined : Number(id);
 
   useEffect(() => {
-    const request = dispatch(loadCriterionFeed(criterionId));
+    if (nextCriterionId.current !== undefined && nextCriterionId.current === criterionId) {
+      nextCriterionId.current = undefined;
+      return;
+    }
+    const request = dispatch(loadCriterionFeed({ criterionId }));
     return () => request.abort();
   }, [dispatch, criterionId, token]);
+
+  const handleNext = async () => {
+    if (!criterion) return;
+    const result = await dispatch(loadCriterionFeed({
+      criterionId: criterion.criterion_id,
+      next: true,
+    }));
+    if (loadCriterionFeed.fulfilled.match(result) && result.payload.criterion) {
+      const nextId = result.payload.criterion.criterion_id;
+      if (nextId !== criterionId) {
+        nextCriterionId.current = nextId;
+        navigate(`${ROUTES.FEED}/${nextId}`);
+      }
+    }
+  };
 
   if (feedError) return <div className="feedEmpty" role="alert">Не удалось загрузить критерий.</div>;
   if (feedRequestId) return null;
   if (!criterion) return <div className="feedEmpty">Критерий не найден</div>;
 
-  const index = criteria.findIndex((entry) => entry.criterion_id === criterion.criterion_id);
-  const nextId = criteria[index + 1]?.criterion_id;
-
-  return <CriterionFeed key={criterion.criterion_id} criterion={criterion} nextId={nextId} canLike={!!token} />;
+  return <CriterionFeed key={criterion.criterion_id} criterion={criterion} onNext={handleNext} canLike={!!token} />;
 };
 
 interface CriterionFeedProps {
   criterion: WellsCriterion;
-  nextId: number | undefined;
+  onNext: () => void;
   canLike: boolean;
 }
 
-function CriterionFeed({ criterion, nextId, canLike }: CriterionFeedProps) {
+function CriterionFeed({ criterion, onNext, canLike }: CriterionFeedProps) {
   const [expanded, setExpanded] = useState(false);
   const [likeError, setLikeError] = useState(false);
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
   const liked = criterion.is_liked === 1;
 
   const handleLike = async () => {
@@ -112,8 +129,7 @@ function CriterionFeed({ criterion, nextId, canLike }: CriterionFeedProps) {
           <button
             type="button"
             className="feedNext"
-            onClick={() => navigate(`${ROUTES.FEED}/${nextId}`)}
-            disabled={nextId === undefined}
+            onClick={onNext}
             title="Следующий критерий"
             aria-label="Следующий критерий"
           >

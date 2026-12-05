@@ -13,7 +13,6 @@ export const TabBar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useAppDispatch();
-  const firstId = useAppSelector((state) => state.criteria.criteria[0]?.criterion_id);
   const token = useAppSelector((state) => state.physician.token);
   const loading = useApiLoading();
 
@@ -39,7 +38,7 @@ export const TabBar = () => {
         type="button"
         className="tabBarItem"
         aria-current={location.pathname.startsWith(ROUTES.FEED) ? "page" : undefined}
-        onClick={() => navigate(firstId === undefined ? ROUTES.FEED : `${ROUTES.FEED}/${firstId}`)}
+        onClick={() => navigate(ROUTES.FEED)}
         disabled={loading}
       >
         <span className="tabBarIcon tabBarIconFeed" aria-hidden="true" />

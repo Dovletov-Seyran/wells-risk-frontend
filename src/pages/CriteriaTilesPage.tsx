@@ -3,13 +3,15 @@ import { useState } from "react";
 import { Alert } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { PointsFilter } from "../components/PointsFilter";
+import { Pagination } from "../components/Pagination/Pagination";
 import { CriterionCard } from "../components/CriterionCard";
 import { ROUTES } from "../Routes";
-import { applyMinPoints, deleteCriterion, loadCriteria, setMinPoints } from "../store/criteriaSlice";
-import { useAppDispatch, useAppSelector } from "../store/store";
+import { applyMinPoints, deleteCriterion, loadCriteria, setCurrentPage, setMinPoints } from "../store/criteriaSlice";
+import { useApiLoading, useAppDispatch, useAppSelector } from "../store/store";
 
 const CriteriaTilesPage = () => {
-  const { criteria, minPoints, listError, listRequestId } = useAppSelector((state) => state.criteria);
+  const { criteria, minPoints, listError, listRequestId, currentPage, totalPages } = useAppSelector((state) => state.criteria);
+  const loading = useApiLoading();
   const token = useAppSelector((state) => state.physician.token);
   const [deleteError, setDeleteError] = useState(false);
   const dispatch = useAppDispatch();
@@ -20,10 +22,17 @@ const CriteriaTilesPage = () => {
     void dispatch(loadCriteria());
   };
 
+  const handlePageChange = (page: number) => {
+    dispatch(setCurrentPage(page));
+    void dispatch(loadCriteria());
+    window.scrollTo({ top: 0 });
+  };
+
   const handleDelete = async (id: number) => {
     setDeleteError(false);
     try {
       await dispatch(deleteCriterion(id)).unwrap();
+      void dispatch(loadCriteria());
     } catch {
       setDeleteError(true);
     }
@@ -60,6 +69,12 @@ const CriteriaTilesPage = () => {
               />
             ))}
           </div>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            disabled={loading}
+            onPageChange={handlePageChange}
+          />
         </>
       )}
     </div>

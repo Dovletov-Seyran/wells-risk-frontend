@@ -35,3 +35,22 @@
     text-align: center;
     color: var(--wells-muted);
 }
+
+.criteriaPagination {
+    padding: 0 var(--page-gutter) 16px;
+}
+
+.criteriaPagination .pagination {
+    --bs-pagination-color: var(--wells-accent-hover);
+    --bs-pagination-border-color: var(--wells-line);
+    --bs-pagination-active-bg: var(--wells-accent);
+    --bs-pagination-active-border-color: var(--wells-accent);
+    --bs-pagination-hover-color: var(--wells-accent-hover);
+    --bs-pagination-hover-bg: var(--wells-tint);
+    --bs-pagination-hover-border-color: var(--wells-line);
+}
+
+.criteriaPagination .page-link {
+    min-width: 32px;
+    text-align: center;
+}
