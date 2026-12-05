@@ -1,8 +1,8 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { getCriterionCatalog, type CatalogCriterion } from "./nativeApi";
 
-export const MINIMUM_SIMILARITY = 0.1;
-export const TOP_K = 5;
+export const MINIMUM_SIMILARITY = 0.05;
+export const TOP_K = 3;
 
 interface CatalogState {
   criteria: CatalogCriterion[];
