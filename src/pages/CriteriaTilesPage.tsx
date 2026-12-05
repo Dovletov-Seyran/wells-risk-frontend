@@ -1,35 +1,32 @@
 import "./CriteriaTilesPage.css";
-import { FC, useEffect, useState } from "react";
-import { useNavigate, useOutletContext } from "react-router-dom";
-import { MIN_WELLS_POINTS, WellsCriterion } from "../modules/criteria";
-import { CRITERIA_MOCK } from "../modules/mock";
+import { useState } from "react";
+import { Alert } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 import { PointsFilter } from "../components/PointsFilter";
 import { CriterionCard } from "../components/CriterionCard";
 import { ROUTES } from "../Routes";
-import { AppOutletContext } from "../AppLayout";
+import { applyMinPoints, deleteCriterion, loadCriteria, setMinPoints } from "../store/criteriaSlice";
+import { useAppDispatch, useAppSelector } from "../store/store";
 
-const CriteriaTilesPage: FC = () => {
-  const [minPoints, setMinPoints] = useState(MIN_WELLS_POINTS);
-  const [criteria, setCriteria] = useState<WellsCriterion[]>(CRITERIA_MOCK);
-  const { setCriteria: setFeedCriteria } = useOutletContext<AppOutletContext>();
+const CriteriaTilesPage = () => {
+  const { criteria, minPoints, listError, listRequestId } = useAppSelector((state) => state.criteria);
+  const token = useAppSelector((state) => state.physician.token);
+  const [deleteError, setDeleteError] = useState(false);
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  // При открытии плитки лента идёт по всему списку критериев
-  useEffect(() => {
-    setFeedCriteria(CRITERIA_MOCK);
-  }, [setFeedCriteria]);
-
-  // Фильтрация mock-объектов по минимальному весу критерия
   const handleSearch = () => {
-    const results = CRITERIA_MOCK.filter(
-      (criterion) => criterion.wells_points >= minPoints
-    );
-    setCriteria(results);
-    setFeedCriteria(results);
+    dispatch(applyMinPoints());
+    void dispatch(loadCriteria());
   };
 
-  const handleCardClick = (criterionId: number) => {
-    navigate(`${ROUTES.FEED}/${criterionId}`);
+  const handleDelete = async (id: number) => {
+    setDeleteError(false);
+    try {
+      await dispatch(deleteCriterion(id)).unwrap();
+    } catch {
+      setDeleteError(true);
+    }
   };
 
   return (
@@ -41,22 +38,29 @@ const CriteriaTilesPage: FC = () => {
 
       <PointsFilter
         value={minPoints}
-        setValue={(value) => setMinPoints(value)}
+        setValue={(value) => dispatch(setMinPoints(value))}
         onSubmit={handleSearch}
       />
 
-      {!criteria.length ? (
-        <div className="tilesEmpty">Критерии с таким весом не найдены</div>
+      {deleteError && <Alert variant="danger" className="mx-3">Не удалось удалить критерий.</Alert>}
+      {listError ? (
+        <Alert variant="danger" className="mx-3">Не удалось загрузить критерии.</Alert>
       ) : (
-        <div className="tilesList">
-          {criteria.map((criterion) => (
-            <CriterionCard
-              key={criterion.criterion_id}
-              onClick={() => handleCardClick(criterion.criterion_id)}
-              {...criterion}
-            />
-          ))}
-        </div>
+        <>
+          {!criteria.length && !listRequestId && (
+            <div className="tilesEmpty">Критерии с таким весом не найдены</div>
+          )}
+          <div className="tilesList">
+            {criteria.map((criterion) => (
+              <CriterionCard
+                key={criterion.criterion_id}
+                {...criterion}
+                onClick={() => navigate(`${ROUTES.FEED}/${criterion.criterion_id}`)}
+                onDelete={token && criterion.is_mine === 1 ? () => handleDelete(criterion.criterion_id) : undefined}
+              />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

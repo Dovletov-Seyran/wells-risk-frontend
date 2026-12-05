@@ -3,6 +3,12 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  server: { port: 3000 },
+  server: {
+    port: 3000,
+    proxy: {
+      '/api': 'http://localhost:18080',
+      '/wells-criteria': { target: 'http://localhost:19000', changeOrigin: true },
+    },
+  },
   plugins: [react()],
 })

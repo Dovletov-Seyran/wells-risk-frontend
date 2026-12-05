@@ -4,16 +4,22 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "generate-api": "node scripts/generate-api.mjs",
+    "predev": "npm run generate-api",
     "dev": "vite",
+    "prebuild": "npm run generate-api",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
+    "axios": "^1.20.0",
     "bootstrap": "^5.3.8",
     "react": "^19.3.1",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.3.1",
+    "react-redux": "^9.2.0",
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
@@ -23,6 +29,7 @@
     "@types/react-router-dom": "^5.3.3",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.88.0",
+    "swagger-typescript-api": "13.15.0",
     "typescript": "~6.0.3",
     "vite": "^8.3.4"
   }

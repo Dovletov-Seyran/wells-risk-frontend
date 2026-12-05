@@ -4,11 +4,19 @@
     overflow: hidden;
     background: var(--wells-surface);
     box-shadow: 0 1px 3px rgba(22, 32, 46, 0.12);
-    cursor: pointer;
 }
 
 .criterionCard:hover {
     box-shadow: 0 4px 12px rgba(22, 32, 46, 0.2);
+}
+
+.criterionCardOpen {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
 }
 
 .criterionCardImage {
@@ -21,6 +29,7 @@
 }
 
 .criterionCardBody {
+    display: block;
     padding: 10px;
 }
 
@@ -35,6 +44,7 @@
 }
 
 .criterionCardName {
+    display: block;
     margin: 6px 0 8px;
     font-size: 14px;
     font-weight: 600;
@@ -43,6 +53,7 @@
 }
 
 .criterionCardLikes {
+    display: block;
     margin: 0;
     font-size: 13px;
     color: var(--wells-muted);

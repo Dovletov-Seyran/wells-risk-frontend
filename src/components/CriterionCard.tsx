@@ -1,10 +1,6 @@
 import "./CriterionCard.css";
-import { FC } from "react";
-import { Card } from "react-bootstrap";
-import { formatPoints } from "../modules/criteria";
-
-// Изображение по умолчанию лежит в public/
-const defaultImage = "/DefaultImage.jpg";
+import { Button, Card } from "react-bootstrap";
+import { criterionMediaURL, defaultCriterionImage, formatPoints } from "../modules/criteria";
 
 interface Props {
   criterion_name: string;
@@ -12,27 +8,36 @@ interface Props {
   image_url: string;
   like_count: number;
   onClick: () => void;
+  onDelete?: () => void;
 }
 
-export const CriterionCard: FC<Props> = ({
+export const CriterionCard = ({
   criterion_name,
   wells_points,
   image_url,
   like_count,
   onClick,
-}) => (
-  <Card className="criterionCard" onClick={onClick}>
-    <Card.Img
-      className="criterionCardImage"
-      variant="top"
-      src={image_url || defaultImage}
-      alt={criterion_name}
-    />
-    <Card.Body className="criterionCardBody">
-      <span className="criterionCardPoints">{formatPoints(wells_points)}</span>
-      <Card.Title className="criterionCardName">{criterion_name}</Card.Title>
-      <Card.Text className="criterionCardLikes">♥ {like_count}</Card.Text>
-    </Card.Body>
+  onDelete,
+}: Props) => (
+  <Card className="criterionCard">
+    <button type="button" className="criterionCardOpen" onClick={onClick}>
+      <Card.Img
+        className="criterionCardImage"
+        variant="top"
+        src={criterionMediaURL(image_url) || defaultCriterionImage}
+        alt={criterion_name}
+      />
+      <Card.Body as="span" className="criterionCardBody">
+        <span className="criterionCardPoints">{formatPoints(wells_points)}</span>
+        <Card.Title as="span" className="criterionCardName">{criterion_name}</Card.Title>
+        <Card.Text as="span" className="criterionCardLikes">♥ {like_count}</Card.Text>
+      </Card.Body>
+    </button>
+    {onDelete && (
+      <Button className="m-2 mt-0" variant="outline-danger" size="sm" onClick={onDelete}>
+        Удалить
+      </Button>
+    )}
   </Card>
 );
 

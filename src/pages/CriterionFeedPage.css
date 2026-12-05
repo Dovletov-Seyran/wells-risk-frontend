@@ -129,3 +129,18 @@
     text-align: center;
     color: var(--wells-muted);
 }
+
+.feedLike {
+    padding: 0;
+    border: none;
+    color: #fff;
+}
+
+.feedLike[aria-pressed="true"] {
+    background: var(--wells-accent);
+}
+
+.feedNext:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

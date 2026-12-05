@@ -21,3 +21,12 @@ export const MAX_WELLS_POINTS = 3;
 // Вес со знаком: +1.5, -2
 export const formatPoints = (points: number): string =>
   points > 0 ? `+${points}` : `${points}`;
+
+export const defaultCriterionImage = `${import.meta.env.BASE_URL}DefaultImage.jpg`;
+export const defaultCriterionVideo = `${import.meta.env.BASE_URL}DefaultVideo.mp4`;
+
+export const criterionMediaURL = (url: string): string => {
+  if (!url.startsWith("http://") && !url.startsWith("https://")) return url;
+  const { pathname, search } = new URL(url);
+  return pathname.startsWith("/wells-criteria/") ? pathname + search : url;
+};

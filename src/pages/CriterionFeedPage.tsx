@@ -1,56 +1,73 @@
 import "./CriterionFeedPage.css";
-import { FC, useEffect, useState } from "react";
-import { useNavigate, useOutletContext, useParams } from "react-router-dom";
-import { WellsCriterion, formatPoints } from "../modules/criteria";
-import { CRITERIA_MOCK } from "../modules/mock";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  criterionMediaURL,
+  defaultCriterionImage,
+  defaultCriterionVideo,
+  formatPoints,
+  type WellsCriterion,
+} from "../modules/criteria";
 import { ROUTES } from "../Routes";
-import { AppOutletContext } from "../AppLayout";
+import { loadCriterionFeed, setCriterionLike } from "../store/criteriaSlice";
+import { useAppDispatch, useAppSelector } from "../store/store";
 
-// Изображение и видео по умолчанию лежат в public/
-const defaultImage = "/DefaultImage.jpg";
-const defaultVideo = "/DefaultVideo.mp4";
-
-export const CriterionFeedPage: FC = () => {
-  const [criterion, setCriterion] = useState<WellsCriterion>();
-  const [expanded, setExpanded] = useState(false);
+export const CriterionFeedPage = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const { criteria } = useOutletContext<AppOutletContext>();
+  const dispatch = useAppDispatch();
+  const token = useAppSelector((state) => state.physician.token);
+  const { criterion, criteria, feedError, feedRequestId } = useAppSelector((state) => state.criteria);
+  const criterionId = id === undefined ? undefined : Number(id);
 
-  // Критерий ищем в текущем списке ленты, при открытии по прямой ссылке — в mock
   useEffect(() => {
-    if (!id) return;
+    const request = dispatch(loadCriterionFeed(criterionId));
+    return () => request.abort();
+  }, [dispatch, criterionId, token]);
 
-    const fromList = criteria.find((item) => String(item.criterion_id) === id);
-    setCriterion(
-      fromList ?? CRITERIA_MOCK.find((item) => String(item.criterion_id) === id)
-    );
-    setExpanded(false);
-  }, [id, criteria]);
+  if (feedError) return <div className="feedEmpty" role="alert">Не удалось загрузить критерий.</div>;
+  if (feedRequestId) return null;
+  if (!criterion) return <div className="feedEmpty">Критерий не найден</div>;
 
-  // Следующий критерий по порядку в списке, который показала плитка
-  const handleNext = () => {
-    if (!id || !criteria.length) return;
-    const currentIndex = criteria.findIndex(
-      (item) => String(item.criterion_id) === id
-    );
-    const nextItem = criteria[currentIndex + 1];
-    if (nextItem) {
-      navigate(`${ROUTES.FEED}/${nextItem.criterion_id}`);
+  const index = criteria.findIndex((entry) => entry.criterion_id === criterion.criterion_id);
+  const nextId = criteria[index + 1]?.criterion_id;
+
+  return <CriterionFeed key={criterion.criterion_id} criterion={criterion} nextId={nextId} canLike={!!token} />;
+};
+
+interface CriterionFeedProps {
+  criterion: WellsCriterion;
+  nextId: number | undefined;
+  canLike: boolean;
+}
+
+function CriterionFeed({ criterion, nextId, canLike }: CriterionFeedProps) {
+  const [expanded, setExpanded] = useState(false);
+  const [likeError, setLikeError] = useState(false);
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const liked = criterion.is_liked === 1;
+
+  const handleLike = async () => {
+    setLikeError(false);
+    try {
+      await dispatch(setCriterionLike({ id: criterion.criterion_id, value: liked ? 0 : 1 })).unwrap();
+    } catch {
+      setLikeError(true);
     }
   };
 
-  if (!criterion) {
-    return <div className="feedEmpty">Критерий не найден</div>;
-  }
+  const heart = (
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21s-8-4.6-8-10a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 11c0 5.4-8 10-8 10z" />
+    </svg>
+  );
 
   return (
     <div className="feedPage">
       <video
-        key={criterion.criterion_id}
         className="feedVideo"
-        src={criterion.video_url || defaultVideo}
-        poster={criterion.image_url || defaultImage}
+        src={criterionMediaURL(criterion.video_url) || defaultCriterionVideo}
+        poster={criterionMediaURL(criterion.image_url) || defaultCriterionImage}
         autoPlay
         loop
         muted
@@ -75,18 +92,27 @@ export const CriterionFeedPage: FC = () => {
         </div>
 
         <div className="feedParam">
-          <span className="feedIcon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 21s-8-4.6-8-10a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 11c0 5.4-8 10-8 10z" />
-            </svg>
-          </span>
+          {canLike ? (
+            <button
+              type="button"
+              className="feedIcon feedLike"
+              onClick={handleLike}
+              aria-label="Лайк"
+              aria-pressed={liked}
+            >
+              {heart}
+            </button>
+          ) : (
+            <span className="feedIcon">{heart}</span>
+          )}
           <span className="feedLabel">{criterion.like_count}</span>
         </div>
 
         <button
           type="button"
           className="feedNext"
-          onClick={handleNext}
+          onClick={() => navigate(`${ROUTES.FEED}/${nextId}`)}
+          disabled={nextId === undefined}
           title="Следующий критерий"
           aria-label="Следующий критерий"
         >
@@ -97,16 +123,13 @@ export const CriterionFeedPage: FC = () => {
       </aside>
 
       <div className="feedBottom">
+        {likeError && <p role="alert">Не удалось обновить лайк.</p>}
         <h1 className="feedName">{criterion.criterion_name}</h1>
         {expanded && <p className="feedDescription">{criterion.short_description}</p>}
-        <button
-          type="button"
-          className="feedMore"
-          onClick={() => setExpanded((state) => !state)}
-        >
+        <button type="button" className="feedMore" onClick={() => setExpanded((state) => !state)}>
           {expanded ? "Меньше" : "Больше"}
         </button>
       </div>
     </div>
   );
-};
+}

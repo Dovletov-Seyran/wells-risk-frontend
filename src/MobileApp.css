@@ -47,3 +47,17 @@ body {
     --bs-btn-disabled-bg: var(--wells-accent);
     --bs-btn-disabled-border-color: var(--wells-accent);
 }
+
+.apiLoading {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 110;
+    width: min(100%, 390px);
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--wells-accent);
+}

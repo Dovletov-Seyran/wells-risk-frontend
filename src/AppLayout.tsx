@@ -1,26 +1,37 @@
-import { FC, useState } from "react";
+import { useEffect } from "react";
+import { Alert, Spinner } from "react-bootstrap";
 import { Outlet } from "react-router-dom";
-import { WellsCriterion } from "./modules/criteria";
-import { CRITERIA_MOCK } from "./modules/mock";
 import { TabBar } from "./components/TabBar";
+import { loadCriteria } from "./store/criteriaSlice";
+import { useApiLoading, useAppDispatch, useAppSelector } from "./store/store";
 import "./MobileApp.css";
 
-// Общий список критериев: его заполняет плитка после фильтрации,
-// а лента берёт из него порядок для кнопки «Следующий»
-export interface AppOutletContext {
-  criteria: WellsCriterion[];
-  setCriteria: (criteria: WellsCriterion[]) => void;
-}
+export const AppLayout = () => {
+  const dispatch = useAppDispatch();
+  const token = useAppSelector((state) => state.physician.token);
+  const physicianError = useAppSelector((state) => state.physician.error);
+  const loading = useApiLoading();
 
-export const AppLayout: FC = () => {
-  const [criteria, setCriteria] = useState<WellsCriterion[]>(CRITERIA_MOCK);
+  useEffect(() => {
+    const request = dispatch(loadCriteria());
+    return () => request.abort();
+  }, [dispatch, token]);
 
   return (
     <div className="appShell">
-      <main className="appContent">
-        <Outlet context={{ criteria, setCriteria }} />
+      <main className="appContent" aria-busy={loading}>
+        {token && physicianError && <Alert variant="danger" className="m-3">{physicianError}</Alert>}
+        <fieldset disabled={loading}>
+          <Outlet />
+        </fieldset>
       </main>
-      <TabBar criteria={criteria} />
+      <TabBar />
+      {loading && (
+        <div className="apiLoading" role="status">
+          <Spinner animation="border" />
+          <span className="visually-hidden">Загрузка</span>
+        </div>
+      )}
     </div>
   );
 };
