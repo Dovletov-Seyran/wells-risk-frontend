@@ -11,7 +11,7 @@
       "identifier": "http:default",
       "allow": [
         {
-          "url": "http://192.168.243.24:18080"
+          "url": "http://192.168.41.24:18080"
         }
       ],
       "deny": []
